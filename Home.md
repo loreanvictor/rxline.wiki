@@ -6,4 +6,4 @@ Table of Contents:
   - [Filtering Line's Content](Basics#filtering-lines-content)
   - [Peeking Line's Content during Transform](Basics#peeking-lines-content-during-transform)
   - [Processing Line's Content](Basics#processing-lines-content)
-- [Working with Files](Working-with-Files)
+- [Working with Files](Working-with-Files): functions for reading/creating/modifying files.
