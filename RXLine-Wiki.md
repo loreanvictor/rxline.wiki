@@ -18,10 +18,10 @@ The primary objects in **RXLine** are _lines_ and _transforms_.
 The typical way of using **RXLine** is basically defining a _line_, describing its _transform_, and then applying the _transform_ on the _line_'s _content_ using some _processing strategy_, e.g. sequentially (process each item in the line, then process the next one) or concurrently (process items in the line in parallel):
 
 ```typescript
-import { line } from 'rxline';
+import { line, sequentially } from 'rxline';
 
-line([1, 2, 3, 4])         // --> define the line
-  .pipe(x => x * 2)        // --> add a transform
-  .pipe(x => x + 11)       // --> expand the transform
-  .collect(console.log);   // --> process and collect the results.
+line([1, 2, 3, 4])                       // --> define the line
+  .pipe(x => x * 2)                      // --> add a transform
+  .pipe(x => x + 11)                     // --> expand the transform
+  .collect(sequentially, console.log);   // --> process and collect the results.
 ```
