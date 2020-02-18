@@ -55,8 +55,6 @@ line([1, 2, 3, 4]).content$.subscribe(console.log);
 
 ## Transforming Line's Content
 
-A _line_ is by default created with the identity _transform_ (i.e. `x => x`). You can combine other transforms into its transform via `.pipe()` method:
-
 ```typescript
 line([1, 2, 3, 4]).pipe(x => x * 2);
 ```
