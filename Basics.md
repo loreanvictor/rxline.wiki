@@ -1,5 +1,3 @@
-# Basics
-
 The primary objects in **RXLine** are _lines_ and _transforms_.
 - A _transform_ represents sync/async transformations on objects.
   - so sync functions, e.g. `x => x * 2`
