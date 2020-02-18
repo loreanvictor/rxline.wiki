@@ -17,7 +17,7 @@ line([1, 2, 3, 4])                       // --> define the line
   .collect(sequentially, console.log);   // --> process and collect the results.
 
 // Result:
-// 13, 15, 17, 19
+// [13, 15, 17, 19]
 ```
 
 ## Creating a Line
