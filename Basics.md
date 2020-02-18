@@ -88,3 +88,34 @@ line([1, 2, 3, 4])
 // Result:
 // [5, 7, 9, 11]
 ```
+
+## Filtering Line's Content
+
+```typescript
+line([1, 2, 3, 4])
+  .pick(x => x % 2 == 1)   // --> only pick odd numbers
+  .pipe(x => x * 2)
+  .collect(console.log);
+
+// Result:
+// [2, 6]
+```
+
+```typescript
+line([1, 2, 3, 4])
+  .drop(x => x % 2 == 1)   // --> drop odd numbers
+  .pipe(x => x * 2)
+  .collect(console.log);
+
+// Result:
+// [4, 8]
+```
+
+Similar to `.pipe()`, you can provide async functions to `.pick()` or `.drop()`:
+
+```typescript
+line(...).pick(async x => {
+  await stuff();
+  return x % 2 == 1;
+});
+```
