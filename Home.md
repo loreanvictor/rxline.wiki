@@ -1,4 +1,12 @@
-Table of Contents:
+## Installation
+
+```
+npm i rxline
+```
+
+## Wiki Map
+
+> 👷‍♂️ the Wiki is still under construction, and unfortunately at this moment you might find lots of information missing.
 
 - [Basics](Basics): basic definitions, basic functionality of _lines_.
   - [Creating a Line](Basics#creating-a-line)
