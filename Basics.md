@@ -2,7 +2,7 @@ Typical usage of **RXLine** looks like this:
 
 1. You define a _line_, i.e. a list/stream of objects (called its _content_),
 2. You define some (sync or async) transformations on the objects of the _line_ (called its _transform_),
-3. You request the line to be processed, i.e. its transformations to be applied on its _content_.
+3. You request the line to be processed, i.e. its _transform_ to be applied on its _content_.
 
 ```typescript
 import { line, sequentially } from 'rxline';
