@@ -1,0 +1,1 @@
+One of the most common use cases of task pipelines is doing something with several files. **RXLine** comes with utility functions in `rxline/fs` to make it easy to do so.
