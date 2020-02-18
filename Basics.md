@@ -1,20 +1,16 @@
-The primary objects in **RXLine** are _lines_ and _transforms_.
-- A _transform_ represents sync/async transformations on objects.
-  - so sync functions, e.g. `x => x * 2`
-  - or async functions, e.g. `async x => { await something(); return x * 3; }`
-- A _line_ represents a collection of objects (called its _content_) and a _transform_ that is to be applied on those objects.
-  - The _content_ of a _line_ can be an array, a promised array, or even an `Observable`.
-  - The _line_'s _transform_ is not applied to its content until requested.
+Typical usage of **RXLine** looks like this:
 
-The typical way of using **RXLine** is basically defining a _line_, describing its _transform_, and then applying the _transform_ on the _line_'s _content_ using some _processing strategy_, e.g. sequentially (process each item in the line, then process the next one) or concurrently (process items in the line in parallel):
+1. You define a _line_, i.e. a list/stream of objects (called its _content_),
+2. You define some (sync or async) transformations on the objects of the _line_ (called its _transform_),
+3. You request the line to be processed, i.e. its transformations to be applied on its _content_.
 
 ```typescript
 import { line, sequentially } from 'rxline';
 
-line([1, 2, 3, 4])                       // --> define the line
-  .pipe(x => x * 2)                      // --> add a transform
-  .pipe(x => x + 11)                     // --> expand the transform
-  .collect(sequentially, console.log);   // --> process and collect the results.
+line([1, 2, 3, 4])         // --> define the line
+  .pipe(x => x * 2)        // --> add a transform
+  .pipe(x => x + 11)       // --> expand the transform
+  .collect(console.log);   // --> process and collect the results.
 
 // Result:
 // [13, 15, 17, 19]
@@ -118,4 +114,79 @@ line(...).pick(async x => {
   await stuff();
   return x % 2 == 1;
 });
+```
+
+## Peeking Line's Content during Transform:
+
+```typescript
+line([1, 2, 3, 4])
+  .peek(console.log)
+  .pipe(x => x * 2)
+  .peek(console.log)
+  .collect(console.log);
+
+// Result:
+// 1, 2, 2, 4, 3, 6, 4, 8
+// [2, 4, 6, 8]
+```
+
+## Processing Line's Content
+
+### `.collect()`
+
+The _line_'s _transform_ will be applied to its _content_ and the result, gathered in an array, passed to given callback:
+
+```typescript
+line([1, 2, 3, 4])
+  .pipe(x => x * 10)
+  .drop(x => x > 35)
+  .collect(r => console.log(r.length));
+
+// Result:
+// 3
+```
+
+The method with which the _transform_ is applied to the _line_'s _content_ is called a _processing strategy_. **RXLine** comes with two simple processing strategies: `sequentially` (one by one) and `concurrently` (all at once, in parallel). By default, the `.collect()` uses `sequentially`, but you can provide it the _processing strategy_ you need:
+
+```typescript
+import { line, concurrently, sequentially } from 'rxline';
+
+line([1, 2, 3, 4])
+  .pipe(x => new Promise(resolve => setTimeout(() => resolve(x * 3), 100 - (10 * x))))
+  .collect(sequentially, console.log);
+
+// Result:
+// [3, 6, 9, 12]
+
+line([1, 2, 3, 4])
+  .pipe(x => new Promise(resolve => setTimeout(() => resolve(x * 3), 100 - (10 * x))))
+  .collect(concurrently, console.log);
+
+// Result:
+// [12, 9, 6, 3]
+```
+### `.process()`
+
+Similar to `.collect()`, but instead of collecting the results in an array, will return a new _line_ who's _content_ is the processed content of the original _line_:
+
+```typescript
+const l1 = line([1, 2, 3, 4]).pipe(x => x * 2);
+l1.content$.subscribe(console.log);
+// 1, 2, 3, 4
+
+const l2 = l1.process();
+l2.content$.subscribe(console.log);
+// 2, 4, 6, 8
+```
+
+Similar to `.collect()`, you can provide a _processing strategy_ to `.process()`. By default it will use `sequentially`.
+
+```typescript
+line([1, 2, 3, 4])
+  .pipe(x => new Promise(resolve => setTimeout(() => resolve(x * 3), 100 - (10 * x))))
+  .peek(console.log)
+  .process(concurrently);
+
+// Result:
+// 12, 9, 6, 3
 ```
