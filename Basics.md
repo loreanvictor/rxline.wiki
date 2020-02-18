@@ -1,10 +1,4 @@
-# RXLine
-
-```
-npm i rxline
-```
-
-## Basics
+# Basics
 
 The primary objects in **RXLine** are _lines_ and _transforms_.
 - A _transform_ represents sync/async transformations on objects.
