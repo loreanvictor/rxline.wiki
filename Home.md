@@ -48,5 +48,3 @@ Checkout these wiki entries for more detailed usage guides:
 
 - [Lines](Lines): more detailed overview of _lines_ and their functionality.
 - [Files](Files): utilities of **RxLine** for working with files.
-
-> 🚧⚠️ Wiki still under construction, so more in-depth information is still missing.
