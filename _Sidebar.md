@@ -5,3 +5,7 @@
   - [Peeking](Basics#peeking-lines-content-during-transform)
   - [Processing](Basics#processing-lines-content)
 - [Files](Working-with-Files)
+  - [Path Filtering](Working-with-Files#path-filtering)
+  - [Reading](Working-with-Files#reading-files)
+  - [Writing](Working-with-Files#modifying-and-saving)
+  - [Path & Ext](Working-with-Files#modifying-path--extension)
