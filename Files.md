@@ -1,4 +1,4 @@
-One of the most common use cases of task pipelines is doing something with several files. **RXLine** comes with utility functions in `rxline/fs` to make that super convenient.
+One of the most common use cases of task pipelines is doing something with several files. **RxLine** comes with utility functions in `rxline/fs` to make that super convenient.
 
 Assume we have a file structure like the following:
 
