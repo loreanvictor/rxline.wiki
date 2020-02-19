@@ -1,22 +1,4 @@
-Typical usage of **RXLine** looks like this:
-
-1. You define a _line_, i.e. a list/stream of objects (called its _content_),
-2. You define some (sync or async) transformations on the objects of the _line_ (called its _transform_),
-3. You request the line to be processed, i.e. its _transform_ to be applied on its _content_.
-
-```typescript
-import { line, sequentially } from 'rxline';
-
-line([1, 2, 3, 4])         // --> define the line
-  .pipe(x => x * 2)        // --> add a transform
-  .pipe(x => x + 11)       // --> expand the transform
-  .collect(console.log);   // --> process and collect the results.
-
-// Result:
-// [13, 15, 17, 19]
-```
-
-## Creating a Line
+Create an arbitrary _line_ using `line()` function:
 
 ```typescript
 import { line } from 'rxline';
@@ -38,9 +20,9 @@ import { take } from 'rxjs/operators';
 line(interval(1000).pipe(take(23))); // --> a line from an `Observable`
 ```
 
-When creating a _line_ from an observable, the observable is not immediately subscribed to. Instead, it will be subscribed to when the line is about to apply its transform on its content.
+A _line_ is basically some _content_ and a _transform_ that is to be applied on the _line_'s content. Applying the _transform_ to _line_'s _content_ is called _processing_ the _line_.
 
-You can access the content of a line via its `.content$` property, which returns an `Observable`:
+You can access the _content_ of a _line_ via its `.content$` property, which returns an `Observable`:
 
 ```typescript
 line([1, 2, 3, 4]).content$.subscribe(console.log);
@@ -49,7 +31,7 @@ line([1, 2, 3, 4]).content$.subscribe(console.log);
 // 1, 2, 3, 4
 ```
 
-## Transforming Line's Content
+## Transforms
 
 ```typescript
 line([1, 2, 3, 4]).pipe(x => x * 2);
@@ -85,7 +67,7 @@ line([1, 2, 3, 4])
 // [5, 7, 9, 11]
 ```
 
-## Filtering Line's Content
+## Filtering
 
 ```typescript
 line([1, 2, 3, 4])
@@ -116,7 +98,7 @@ line(...).pick(async x => {
 });
 ```
 
-## Peeking Line's Content during Transform:
+## Peeking
 
 ```typescript
 line([1, 2, 3, 4])
@@ -130,7 +112,7 @@ line([1, 2, 3, 4])
 // [2, 4, 6, 8]
 ```
 
-## Processing Line's Content
+## Processing
 
 ### `.collect()`
 
