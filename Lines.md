@@ -131,17 +131,19 @@ line([1, 2, 3, 4])
 The method with which the _transform_ is applied to the _line_'s _content_ is called a _processing strategy_. **RXLine** comes with two simple processing strategies: `sequentially` (one by one) and `concurrently` (all at once, in parallel). By default, the `.collect()` uses `sequentially`, but you can provide it the _processing strategy_ you need:
 
 ```typescript
+import { of } from 'rxjs';
+import { delay } from 'rxjs/operators';
 import { line, concurrently, sequentially } from 'rxline';
 
 line([1, 2, 3, 4])
-  .pipe(x => new Promise(resolve => setTimeout(() => resolve(x * 3), 100 - (10 * x))))
+  .pipe(x => of(x * 3).pipe(delay(100 - (10 * x))))
   .collect(sequentially, console.log);
 
 // Result:
 // [3, 6, 9, 12]
 
 line([1, 2, 3, 4])
-  .pipe(x => new Promise(resolve => setTimeout(() => resolve(x * 3), 100 - (10 * x))))
+  .pipe(x => of(x * 3).pipe(delay(100 - (10 * x))))
   .collect(concurrently, console.log);
 
 // Result:
@@ -165,7 +167,7 @@ Similar to `.collect()`, you can provide a _processing strategy_ to `.process()`
 
 ```typescript
 line([1, 2, 3, 4])
-  .pipe(x => new Promise(resolve => setTimeout(() => resolve(x * 3), 100 - (10 * x))))
+  .pipe(x => of(x * 3).pipe(delay(100 - (10 * x))))
   .peek(console.log)
   .process(concurrently);
 
