@@ -55,6 +55,16 @@ line([1, 2, 3, 4])
   });
 ```
 
+Or observable functions:
+
+```typescript
+import { of } from 'rxjs';
+import { delay } from 'rxjs/operators';
+import { line } from 'rxline';
+
+line([1, 2, 3, 4]).pipe(x => of(x).pipe(delay(100)));
+```
+
 You can use `.collect()` method to apply the final _transform_ and collect the results as an array (more on `.collect()`'s details later):
 
 ```typescript
