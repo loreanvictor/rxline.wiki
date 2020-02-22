@@ -138,14 +138,14 @@ You can use `mapContent()` to modify file contents, and `writeFile()` to save th
 import { concurrently } from 'rxline';
 import { files, pathMatch, readFile, writeFile, mapContent } from 'rxline/fs';
 
-files('.', { root: 'bavaria' })                             // --> all files with root: `bavaria/`
-  .pick(pathMatch(/\.js$/))                                 // --> pick `.js` files
-  .pipe(readFile())                                         // --> read'em
-  .pipe(mapContent(
-    (content, path) => `/** file: ${path} **/\n` + content  // --> modify the content (in memory)
-  ))
-  .pipe(writeFile())                                        // --> save them
-  .process(concurrently);                                   // --> all in parallel.
+files('.', { root: 'bavaria' })                                   // --> all files with root: `bavaria/`
+  .pick(pathMatch(/\.js$/))                                       // --> pick `.js` files
+  .pipe(readFile(),                                               // --> read'em
+        mapContent(
+          (content, path) => `/** file: ${path} **/\n` + content  // --> modify the content (in memory)
+        ),
+        writeFile())                                              // --> save them
+  .process(concurrently);                                         // --> all in parallel.
 
 // Adds first line `/** file: berlin.js **/` to `bavaria/berlin.js`
 // Adds first line `/** file: munich/index.js **/ to `bavaria/munich/index.js`
@@ -161,9 +161,9 @@ import { files, readFile, writeFile, mapPath, pathMatch } from 'rxline/fs';
 
 files('.')
   .drop(pathMatch(/\.js$/))              // --> drop all `.js` files
-  .pipe(readFile())                      // --> read the rest
-  .pipe(mapPath(path => path + '.bak'))  // --> add `.bak` to their path
-  .pipe(writeFile())                     // --> save them.
+  .pipe(readFile(),                      // --> read the rest
+        mapPath(path => path + '.bak'),  // --> add `.bak` to their path
+        writeFile())                     // --> save them.
   .process();
 
 // Creates `bavaria/augsburg.ts.bak`, a copy of `bavaria/augsburg.ts`.
@@ -175,9 +175,9 @@ files('.')
 import { files, readFile, writeFile, mapExt } from 'rxline/fs';
 
 files('.', { root : 'bavaria' })
-  .pipe(readFile())                   // --> read the files
-  .pipe(mapExt(ext => 'bak' + ext))   // --> suffix `bak` to their extension
-  .pipe(writeFile())                  // --> save them.
+  .pipe(readFile(),                   // --> read the files
+        mapExt(ext => 'bak' + ext),   // --> suffix `bak` to their extension
+        writeFile())                  // --> save them.
   .process();
 
 // Creates `bavaria/augsburg.bak.ts`, a copy of `bavaria/augsburg.ts`.
@@ -192,12 +192,11 @@ files('.', { root : 'bavaria' })
 import { files, readFile, writeFile, mapExt, mapRoot } from 'rxline/fs';
 
 files('munich', { root : 'bavaria' })
-  .pipe(readFile())                // --> read the files
-  .pipe(mapRoot(() => 'backup'))   // --> change their root to `backup/`
-  .pipe(writeFile())               // --> save them.
+  .pipe(readFile(),                // --> read the files
+        mapRoot(() => 'backup'),   // --> change their root to `backup/`
+        writeFile())               // --> save them.
   .process();
 
 // Creates `backup/munich/index.js`, a copy of `bavaria/munich/index.js`.
 // Creates `backup/munich/schwabing.js`, a copy of `bavaria/munich/schwabing.js`.
 ```
-
