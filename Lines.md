@@ -44,6 +44,12 @@ line([1, 2, 3, 4])    // --> transform is x => x
   .pipe(x => x * 2)   // --> transform is x => x * 2
   .pipe(x => x + 3);  // --> transform is x => (x * 2) + 3
 ```
+Or provide multiple arguments (which is equivalent to chaining):
+```typescript
+line([1, 2, 3, 4])    // --> transform is x => x
+  .pipe(x => x * 2,   // --> transform is x => x * 2
+        x => x + 3);  // --> transform is x => (x * 2) + 3
+```
 
 You can also use `.pipe()` method to add asynchronous _transforms_:
 
