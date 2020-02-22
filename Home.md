@@ -18,8 +18,8 @@ Typical usage of **RxLine** looks like this:
 import { line } from 'rxline';
 
 line([1, 2, 3, 4])         // --> define the line
-  .pipe(x => x * 2)        // --> add a transform
-  .pipe(x => x + 11)       // --> expand the transform
+  .pipe(x => x * 2,        // --> add a transform
+        x => x + 11)       // --> expand the transform
   .collect(console.log);   // --> process and collect the results.
 
 // Result:
